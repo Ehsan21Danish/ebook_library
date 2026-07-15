@@ -1,0 +1,14 @@
+# Active Storage local disk services.
+# We use Active Storage (rather than hand-rolled file handling) because it
+# gives us checksuming, content-type sniffing, variant generation for cover
+# thumbnails, and safe file streaming for free. See README "Storage approach".
+test:
+  service: Disk
+  root: <%= Rails.root.join("tmp/storage") %>
+
+local:
+  service: Disk
+  root: <%= Rails.root.join("storage") %>
+
+# Swap to :amazon / :google / :azure here for real cloud storage; the app
+# code never needs to change since it only talks to Active Storage's API.

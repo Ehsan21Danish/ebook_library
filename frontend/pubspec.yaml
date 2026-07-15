@@ -1,0 +1,31 @@
+name: ebook_library
+description: A digital ebook library with a classic bookshelf-style UI.
+publish_to: "none"
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.2.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  provider: ^6.1.2          # simple, explicit state management
+  http: ^1.2.1               # API calls to the Rails backend
+  file_picker: ^11.0.2        # pick PDF/EPUB files to upload
+  syncfusion_flutter_pdfviewer: ^33.2.13  # in-app PDF reading w/ page nav & zoom
+  path_provider: ^2.1.3      # local dir for downloaded files
+  open_filex: ^4.4.0         # open a downloaded file with the OS viewer
+  shared_preferences: ^2.2.3 # persist "last read page" per ebook
+  cached_network_image: ^3.3.1
+  intl: ^0.20.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  mockito: ^5.4.4
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/

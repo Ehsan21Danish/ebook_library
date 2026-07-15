@@ -1,0 +1,19 @@
+default: &default
+  adapter: sqlite3
+  pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  timeout: 5000
+
+development:
+  <<: *default
+  database: storage/development.sqlite3
+
+test:
+  <<: *default
+  database: storage/test.sqlite3
+
+# NOTE: For a production-style deployment, switch the adapter to `postgresql`
+# and set DATABASE_URL. SQLite keeps local setup to zero external services,
+# which matters more for an assignment reviewer than production parity.
+production:
+  <<: *default
+  database: storage/production.sqlite3
